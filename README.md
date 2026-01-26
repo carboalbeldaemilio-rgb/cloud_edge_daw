@@ -25,23 +25,78 @@ Este documento muestra **10 servicios reales de computación en la nube**, clasi
 Incluye un diagrama (ASCII/Mermaid/imagen) y una explicación breve.
 
 ### Diagrama
-                      +----------------------+
-                      |   Usuario / Cliente  |
-                      +----------+-----------+
-                                 |
-    ----------------------------------------------------------------
-    |                         |                          |
+                   flowchart TB
+    U[Usuarios] --> NET[Internet]
+    NET --> LB[Balanceador de carga]
 
+    LB --> APP[Servicios de Cómputo<br/>(VMs / Contenedores)]
+    LB --> SRV[Funciones Serverless]
+
+    APP --> DB[Base de Datos]
+    SRV --> DB
+
+    APP --> ST[Almacenamiento]
+    SRV --> ST
+
+    APP --> SEC[Seguridad y Autenticación]
+    SRV --> SEC
+
+    APP --> MON[Monitoreo y Logs]
+    SRV --> MON
 
 
 ### Explicación (8–12 líneas)
 (Describe el flujo front → API → BBDD/storage y dónde entra la cloud)
 
+El usuario accede a la aplicación desde el front-end (navegador o app) a través de Internet.
+La petición llega a la infraestructura cloud, donde un balanceador de carga la dirige al servicio adecuado.
+El front-end se comunica con una API alojada en la nube, que contiene la lógica de la aplicación.
+Esta API se ejecuta en servicios de cómputo como máquinas virtuales, contenedores o funciones serverless.
+Cuando la API necesita datos, consulta una base de datos en la nube.
+Los archivos como imágenes o documentos se guardan en servicios de almacenamiento cloud.
+La cloud gestiona la escalabilidad, permitiendo atender más usuarios automáticamente.
+También se encarga de la seguridad, autenticación y control de accesos.
+El monitoreo y los logs permiten detectar errores y asegurar el correcto funcionamiento del sistema.
+
+
 ### Mapeo de funciones cloud a componentes (mínimo 3)
-- Procesamiento → …
-- Ejecución → …
-- Almacenamiento → …
-- Intercambio → … (opcional si ya tienes 3)
+Procesamiento → Servicios de cómputo (VMs / contenedores / serverless)
+Se encargan de ejecutar la lógica de la aplicación y procesar las peticiones del usuario.
+
+Ejecución → API en la nube (backend)
+La API ejecuta las operaciones del sistema y conecta el front-end con los datos.
+
+Almacenamiento → Bases de datos y almacenamiento cloud (S3, Blob, Cloud Storage)
+Guardan información estructurada y archivos como imágenes o documentos.
+
+Intercambio → Red y balanceador de carga
+Permiten la comunicación entre usuarios, front-end, API y servicios cloud.
 
 ## 📚 Fuentes (enlaces oficiales)
 (Enlaces oficiales usados en la tabla A y en la B)
+
+Amazon EC2 — AWS — https://aws.amazon.com/ec2/
+
+Amazon S3 — AWS — https://aws.amazon.com/s3/
+
+Azure Virtual Machines — Microsoft Azure — https://azure.microsoft.com/services/virtual-machines/
+
+Google Compute Engine — Google Cloud — https://cloud.google.com/compute
+
+AWS Elastic Beanstalk — AWS — https://aws.amazon.com/elasticbeanstalk/
+
+Google App Engine — Google Cloud — https://cloud.google.com/appengine
+
+Heroku — Salesforce — https://www.heroku.com/
+
+Microsoft 365 — Microsoft — https://www.microsoft.com/microsoft-365
+
+Salesforce CRM — Salesforce — https://www.salesforce.com/
+
+Dropbox — Dropbox — https://www.dropbox.com/
+
+AWS Cloud Computing Concepts — https://aws.amazon.com/what-is-cloud-computing/
+
+Microsoft Azure Cloud Architecture — https://learn.microsoft.com/azure/architecture/
+
+Google Cloud Architecture Framework — https://cloud.google.com/architecture/framework
